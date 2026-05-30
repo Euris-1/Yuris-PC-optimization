@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuris Tweaks | Fortnite Performance System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <video class="ambient-video" autoplay muted loop playsinline poster="">
+    <source src="assets/the-inner-core.3840x2160.mp4" type="video/mp4">
+  </video>
+  <canvas id="performanceCanvas" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="cursor-light" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <button class="brand" data-view="overview" type="button">
+      <span class="brand-mark">YT</span>
+      <span>
+        <strong>Yuris Tweaks</strong>
+        <small>Fortnite Performance System</small>
+      </span>
+    </button>
+    <nav class="nav" aria-label="Main views">
+      <button class="nav-item active" data-view="overview" type="button">Overview</button>
+      <button class="nav-item" data-view="optimizer" type="button">Optimizer</button>
+      <button class="nav-item" data-view="tweaks" type="button">Tweaks</button>
+      <button class="nav-item" data-view="config" type="button">Config</button>
+      <button class="nav-item" data-view="reports" type="button">Reports</button>
+    </nav>
+    <button class="button ghost action-button" data-action="verify" type="button">Verify</button>
+  </header>
+
+  <main>
+    <section class="view active" data-view-panel="overview">
+      <div class="hero-stage" data-parallax>
+        <div class="hero-copy">
+          <p class="status-pill"><span class="pulse"></span> AI-powered tweak system</p>
+          <h1>Boost FPS.<br>Lower delay.<br>Sharpen aim feel.</h1>
+        </div>
+      </div>
+
+      <div class="hero-command-panel reveal-card">
+        <div class="hero-command-copy">
+          <p class="eyebrow">Live Control Center</p>
+          <p class="hero-subcopy">
+            Built for high refresh setups: 500 Hz display profile, 860 FPS target, cleaner input,
+            lower background pressure, and a controller-safe agent that keeps Discord and Fortnite protected.
+          </p>
+          <div class="hero-actions">
+            <button class="button primary action-button" data-action="ai-optimizer" type="button">Start AI gaming optimizer</button>
+            <button class="button action-button" data-action="audit" type="button">Audit processes</button>
+            <button class="button ghost" data-view="optimizer" type="button">Open control panel</button>
+          </div>
+        </div>
+
+        <aside class="performance-card" data-tilt>
+          <div class="dial">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52"></circle>
+              <circle id="dialProgress" class="progress" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div>
+              <strong id="stabilityValue">94%</strong>
+              <span>stability</span>
+            </div>
+          </div>
+          <div class="metric-grid">
+            <div>
+              <span>FPS target</span>
+              <strong id="fpsValue">860</strong>
+            </div>
+            <div>
+              <span>Input delay</span>
+              <strong id="latencyValue">2.1 ms</strong>
+            </div>
+            <div>
+              <span>Risk</span>
+              <strong id="riskValue">Low</strong>
+            </div>
+          </div>
+          <label class="slider-label" for="fpsCap">Frame cap</label>
+          <input id="fpsCap" type="range" min="60" max="900" step="20" value="860">
+        </aside>
+      </div>
+
+      <div class="product-grid reveal-grid">
+        <article data-tilt class="reveal-card">
+          <span>01</span>
+          <h2>Setup layer</h2>
+          <p>Applies safe Windows gaming values, aim/input consistency, and the Fortnite performance config.</p>
+        </article>
+        <article data-tilt class="reveal-card">
+          <span>02</span>
+          <h2>Session layer</h2>
+          <p>Audits active process families and keeps the gaming session clear while Discord stays available.</p>
+        </article>
+        <article data-tilt class="reveal-card">
+          <span>03</span>
+          <h2>Guard layer</h2>
+          <p>Continuously re-closes non-essential apps that respawn during your match session.</p>
+        </article>
+        <article data-tilt class="reveal-card">
+          <span>04</span>
+          <h2>Safety layer</h2>
+          <p>Inventories old tweak packs, labels safe overlap, questionable myths, dangerous security edits, and cheat or ban-risk files.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="optimizer">
+      <div class="page-heading">
+        <p class="eyebrow">Control Panel</p>
+        <h1>One-time setup and live session optimizer.</h1>
+      </div>
+
+      <div class="control-grid">
+        <article class="command-card setup reveal-card" data-tilt>
+          <div>
+            <span class="command-tag">One-time</span>
+            <h2>Safe Windows layer</h2>
+            <p>Background capture off, high performance power, Fortnite priority, and safer system gaming values.</p>
+          </div>
+          <button class="button primary action-button" data-action="apply-safe" type="button">Apply safe tweaks</button>
+        </article>
+
+        <article class="command-card setup reveal-card" data-tilt>
+          <div>
+            <span class="command-tag">Aim</span>
+            <h2>Input consistency</h2>
+            <p>Pointer acceleration off, accessibility interruptions off, mouse and keyboard queue values applied cleanly.</p>
+          </div>
+          <button class="button primary action-button" data-action="aim-input" type="button">Apply input optimizer</button>
+        </article>
+
+        <article class="command-card setup reveal-card" data-tilt>
+          <div>
+            <span class="command-tag">Fortnite</span>
+            <h2>Performance config</h2>
+            <p>Installs the optimized Fortnite config with an 860 FPS baseline and low-latency settings.</p>
+          </div>
+          <button class="button action-button" data-action="install-config" type="button">Install config</button>
+        </article>
+
+        <article class="command-card agent reveal-card" data-tilt>
+          <div>
+            <span class="command-tag live">Live agent</span>
+            <h2>AI gaming optimizer</h2>
+            <p>Runs a local watchdog loop that scores processes and closes non-essential apps while protecting controller, Discord, Fortnite, security, audio, and networking.</p>
+          </div>
+          <button class="button danger action-button" data-action="ai-optimizer" type="button">Start optimizer</button>
+        </article>
+
+        <article class="command-card setup reveal-card" data-tilt>
+          <div>
+            <span class="command-tag">Network</span>
+            <h2>Low latency network profile</h2>
+            <p>Optional Ethernet profile: disables NIC power-saving features, enables RSS, lowers adapter batching, and keeps conservative TCP/MMCSS values.</p>
+          </div>
+          <button class="button primary action-button" data-action="network-low-latency" type="button">Apply network profile</button>
+        </article>
+
+        <article class="command-card utility reveal-card" data-tilt>
+          <div>
+            <span class="command-tag">Safety</span>
+            <h2>Previous tweak scan</h2>
+            <p>Builds a report of old tweaks found: safe overlap, questionable myths, dangerous security edits, and cheat or ban-risk indicators.</p>
+          </div>
+          <button class="button action-button" data-action="danger-scan" type="button">Scan previous tweaks</button>
+        </article>
+
+        <article class="command-card utility reveal-card" data-tilt>
+          <div>
+            <span class="command-tag">Cleanup</span>
+            <h2>Remove previous tweaks</h2>
+            <p>Backs up affected areas, asks for confirmation, then removes known questionable and dangerous registry/network/BCD leftovers.</p>
+          </div>
+          <button class="button danger action-button" data-action="danger-clean" type="button">Clean previous tweaks</button>
+        </article>
+
+        <article class="command-card utility reveal-card" data-tilt>
+          <div>
+            <span class="command-tag">Audit</span>
+            <h2>Process report</h2>
+            <p>Creates a before/after report with process count, services, memory, and top process families.</p>
+          </div>
+          <button class="button action-button" data-action="audit" type="button">Audit processes</button>
+        </article>
+
+        <article class="command-card utility reveal-card" data-tilt>
+          <div>
+            <span class="command-tag">Recovery</span>
+            <h2>Restore session</h2>
+            <p>Restores paused optional services after a gaming session. A reboot also resets most session changes.</p>
+          </div>
+          <button class="button action-button" data-action="restore-session" type="button">Restore</button>
+        </article>
+
+        <article class="command-card utility reveal-card" data-tilt>
+          <div>
+            <span class="command-tag">Recovery</span>
+            <h2>Restore network defaults</h2>
+            <p>Resets Winsock/TCP settings and removes common bad network tweak leftovers if old packs made ping or Discord worse.</p>
+          </div>
+          <button class="button action-button" data-action="network-restore" type="button">Restore network</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="tweaks">
+      <div class="page-heading">
+        <p class="eyebrow">Profile Preview</p>
+        <h1>Preview the session profile before you apply anything.</h1>
+      </div>
+      <p class="page-note">
+        These buttons only change the visual preview on this page. Real changes run from the Optimizer page:
+        apply the Windows layer, install the Fortnite config, then verify after restart.
+      </p>
+      <div class="mode-strip">
+        <button class="mode active" data-mode="balanced" type="button">Balanced preview</button>
+        <button class="mode" data-mode="competitive" type="button">Competitive preview</button>
+        <button class="mode" data-mode="maximum" type="button">500 Hz preview</button>
+      </div>
+      <div id="tweakGrid" class="tweak-grid"></div>
+    </section>
+
+    <section class="view" data-view-panel="config">
+      <div class="page-heading">
+        <p class="eyebrow">Config Profile</p>
+        <h1>Fortnite baseline for high refresh competitive play.</h1>
+      </div>
+      <div class="config-layout">
+        <div class="config-summary">
+          <div><span>Cap</span><strong>860 FPS</strong></div>
+          <div><span>Display</span><strong>500 Hz</strong></div>
+          <div><span>Input</span><strong>Low latency</strong></div>
+          <div><span>Render</span><strong>Performance mode</strong></div>
+        </div>
+        <div class="code-panel">
+          <div class="code-toolbar">
+            <span>GameUserSettings_Optimized_2026.ini</span>
+            <button id="copyConfig" type="button">Copy key settings</button>
+          </div>
+          <pre id="configSnippet"><code>bUseVSync=False
+LowInputLatencyModeIsEnabled=True
+bDisableMouseAcceleration=True
+sg.ShadowQuality=0
+sg.PostProcessQuality=0
+sg.EffectsQuality=0
+FrameRateLimit=860.000000</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" data-view-panel="reports">
+      <div class="page-heading">
+        <p class="eyebrow">Operations</p>
+        <h1>Run order and local reports.</h1>
+      </div>
+      <div class="timeline">
+        <div><span>1</span><strong>Apply safe Windows tweaks</strong><p>Restart once after this layer.</p></div>
+        <div><span>2</span><strong>Install config and input optimizer</strong><p>Verify the values before judging performance.</p></div>
+        <div><span>3</span><strong>Audit process baseline</strong><p>Capture the before count.</p></div>
+        <div><span>4</span><strong>Run previous tweak scan</strong><p>Classify old safe, questionable, dangerous, and ban-risk tweak leftovers.</p></div>
+        <div><span>5</span><strong>Start AI gaming optimizer</strong><p>Leave it open while playing Fortnite with Discord.</p></div>
+        <div><span>6</span><strong>Optional network profile</strong><p>Use only if you play wired Ethernet and want adapter latency tuning.</p></div>
+        <div><span>7</span><strong>Restore after gaming</strong><p>Restore paused services or reboot.</p></div>
+      </div>
+      <div class="report-actions">
+        <button class="button action-button" data-action="verify" type="button">Verify installed</button>
+        <button class="button action-button" data-action="audit" type="button">Create process audit</button>
+        <button class="button action-button" data-action="danger-scan" type="button">Scan previous tweaks</button>
+        <button class="button action-button" data-action="restore-session" type="button">Restore session</button>
+        <button class="button action-button" data-action="network-restore" type="button">Restore network</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

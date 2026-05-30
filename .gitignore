@@ -1,0 +1,5 @@
+**/Reports/
+**/Backups/
+**/*.bak
+**/*.tmp
+**/node_modules/
