@@ -145,8 +145,11 @@ while ($listener.IsListening) {
                 continue
             }
 
-            $verb = if ($entry.Admin) { "runas" } else { "open" }
-            Start-Process -FilePath $file -Verb $verb
+            if ($entry.Admin) {
+                Start-Process -FilePath "$env:ComSpec" -ArgumentList "/c `"$file`"" -Verb RunAs
+            } else {
+                Start-Process -FilePath $file -Verb open
+            }
             Send-Text $context 200 "Launched $action"
             continue
         }
@@ -165,3 +168,4 @@ while ($listener.IsListening) {
         }
     }
 }
+

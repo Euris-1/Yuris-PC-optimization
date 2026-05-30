@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 title Cold Tweaks - Clean Dangerous Tweaks
 
-net session >nul 2>&1
+fltmc >nul 2>&1
 if not "%errorlevel%"=="0" (
     echo Please right-click this file and choose "Run as administrator".
     pause
@@ -12,3 +12,4 @@ if not "%errorlevel%"=="0" (
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp016 Clean Dangerous Tweaks.ps1"
 pause
 exit /b %errorlevel%
+

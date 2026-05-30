@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 title Cold Tweaks - Aim Input Optimizer
 
-net session >nul 2>&1
+fltmc >nul 2>&1
 if not "%errorlevel%"=="0" (
     echo Please right-click this file and choose "Run as administrator".
     pause
@@ -45,3 +45,4 @@ echo Backups were saved in:
 echo %BACKUP_DIR%
 pause
 exit /b 0
+

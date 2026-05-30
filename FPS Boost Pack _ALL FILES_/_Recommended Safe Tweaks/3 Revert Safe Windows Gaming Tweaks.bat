@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 title Cold Tweaks - Revert Safe Windows Gaming Tweaks
 
-net session >nul 2>&1
+fltmc >nul 2>&1
 if not "%errorlevel%"=="0" (
     echo Please right-click this file and choose "Run as administrator".
     pause
@@ -41,3 +41,4 @@ powercfg -setactive SCHEME_CURRENT >nul 2>&1
 echo Done. Reboot to fully settle the revert.
 pause
 exit /b 0
+

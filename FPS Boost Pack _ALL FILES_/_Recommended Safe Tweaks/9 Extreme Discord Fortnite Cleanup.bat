@@ -2,7 +2,7 @@
 setlocal EnableExtensions
 title Cold Tweaks - Extreme Discord Fortnite Cleanup
 
-net session >nul 2>&1
+fltmc >nul 2>&1
 if not "%errorlevel%"=="0" (
     echo Please right-click this file and choose "Run as administrator".
     pause
@@ -13,3 +13,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp09 Extreme Discord Fort
 echo.
 pause
 exit /b %errorlevel%
+
