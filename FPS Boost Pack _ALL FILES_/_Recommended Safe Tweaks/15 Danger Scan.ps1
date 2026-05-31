@@ -203,10 +203,10 @@ foreach ($item in $badBcdPatterns) {
 try {
     $tcpGlobal = (netsh int tcp show global 2>$null) -join "`n"
     if ($tcpGlobal -match "Receive-Side Scaling State\s*:\s*disabled") {
-        Add-Finding "Questionable / Old Tweak" "Medium" "TCP RSS disabled" "RSS disabled" "Can reduce network scalability and is not ideal for a high-end wired gaming PC." "Apply network profile or restore network defaults." "Network latency myth pack"
+        Add-Finding "Questionable / Old Tweak" "Medium" "TCP RSS disabled" "RSS disabled" "Can reduce network scalability and is not ideal for a high-end wired gaming PC." "Restore network defaults or use Windows Network Reset if needed." "Network latency myth pack"
     }
     if ($tcpGlobal -match "Receive Segment Coalescing State\s*:\s*enabled") {
-        Add-Finding "Questionable / Optional" "Low" "TCP RSC enabled" "RSC enabled" "Can add batching on some adapters; optional low-latency profiles often disable it." "Optional: Apply network profile for wired Ethernet testing."
+        Add-Finding "Questionable / Optional" "Low" "TCP RSC enabled" "RSC enabled" "Can add batching on some adapters; optional low-latency profiles often disable it." "No action required unless there are network symptoms; use Restore network defaults if needed."
     }
 } catch {
 }
@@ -309,3 +309,4 @@ if ($summary["Cheat / Ban Risk"] -gt 0) {
 Write-Host ""
 Write-Host "Report saved to:"
 Write-Host $reportPath
+

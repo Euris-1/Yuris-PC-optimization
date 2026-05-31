@@ -25,12 +25,12 @@ const modes = {
     risk: "Low"
   },
   competitive: {
-    enabled: ["Game DVR Off", "Low Latency", "Stable Frame Cap", "No Mouse Accel", "High Performance Power", "Fortnite High Priority", "Network Low Latency", "Danger Scan"],
+    enabled: ["Game DVR Off", "Low Latency", "Stable Frame Cap", "No Mouse Accel", "High Performance Power", "Fortnite High Priority", "Danger Scan"],
     stability: 88,
     risk: "Low"
   },
   maximum: {
-    enabled: ["Game DVR Off", "Low Latency", "Stable Frame Cap", "No Mouse Accel", "High Performance Power", "Fortnite High Priority", "Network Low Latency", "Danger Scan", "Transparency Off", "Accessibility Hotkeys Off"],
+    enabled: ["Game DVR Off", "Low Latency", "Stable Frame Cap", "No Mouse Accel", "High Performance Power", "Fortnite High Priority", "Danger Scan", "Transparency Off", "Accessibility Hotkeys Off"],
     stability: 94,
     risk: "Low"
   }
@@ -72,12 +72,6 @@ const tweaks = [
     icon: "CPU",
     description: "Raises Fortnite CPU priority without global scheduler hacks.",
     impact: ["CPU focus", "Less hitching"]
-  },
-  {
-    title: "Network Low Latency",
-    icon: "NET",
-    description: "Optional wired Ethernet profile for NIC power saving, RSS, batching, and conservative TCP values.",
-    impact: ["Ping feel", "Discord safe"]
   },
   {
     title: "Previous Tweak Scan",
@@ -414,3 +408,4 @@ updateMeters();
 attachTilt();
 setupRevealCards();
 drawCanvas();
+

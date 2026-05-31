@@ -31,10 +31,6 @@ $actions = @{
         File = Join-Path $safeDir "12 Start AI Gaming Optimizer.bat"
         Admin = $true
     }
-    "network-low-latency" = @{
-        File = Join-Path $safeDir "13 Apply Network Low Latency Profile.bat"
-        Admin = $true
-    }
     "network-restore" = @{
         File = Join-Path $safeDir "14 Restore Network Defaults.bat"
         Admin = $true
@@ -168,4 +164,5 @@ while ($listener.IsListening) {
         }
     }
 }
+
 
