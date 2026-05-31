@@ -7,6 +7,7 @@ $log = New-Object 'System.Collections.Generic.List[string]'
 
 $protectedProcessNames = @(
     "Discord","DiscordSystemHelper",
+    "ExitLag","ExitLagService","ExitLagHelper","ExitLagSvc",
     "DS4Windows","DualSenseX","reWASD","XOutput","JoyToKey",
     "EpicGamesLauncher","EpicWebHelper","EpicOnlineServicesUserHelper",
     "FortniteClient-Win64-Shipping","FortniteClient-Win64-Shipping_BE","FortniteClient-Win64-Shipping_EAC",
@@ -27,6 +28,7 @@ $controllerProtectedServices = @(
     "XboxGipSvc","XblAuthManager","XblGameSave","XboxNetApiSvc",
     "AudioEndpointBuilder","Audiosrv","DeviceAssociationService","DevicesFlowUserSvc",
     "Dhcp","Dnscache","NlaSvc","netprofm","nsi","Wcmsvc","WlanSvc","BFE","mpssvc",
+    "ExitLagService","ExitLagSvc",
     "NvContainerLocalSystem","NVDisplay.ContainerLocalSystem"
 )
 
@@ -277,7 +279,7 @@ Write-Host ""
 Write-Host "This is a local watchdog agent for Fortnite + Discord + controller."
 Write-Host "It continuously scores running processes and closes non-essential apps that respawn."
 Write-Host ""
-Write-Host "Protected: Fortnite/Epic, Discord, controller services, HID/GameInput/Bluetooth/Xbox, audio, networking, GPU, security, anti-cheat, and core Windows."
+Write-Host "Protected: Fortnite/Epic, Discord, ExitLag, controller services, HID/GameInput/Bluetooth/Xbox, audio, networking, GPU, security, anti-cheat, and core Windows."
 Write-Host "Targeted: browsers, Steam helpers, VS Code, Office, Teams, WhatsApp, local AI apps, shell extras, search surfaces, RGB suites, update/indexing services, and per-user sync/notification services."
 Write-Host "Safety check: warns if older aim-pack scripts changed UAC, exploit mitigations, or BCD security settings."
 Write-Host ""

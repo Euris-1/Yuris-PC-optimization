@@ -130,20 +130,20 @@ Test-RegValue "Questionable / Old Tweak" "Medium" "Paging executive disabled" "H
 Test-RegNonZero "Questionable / Old Tweak" "Medium" "Paged pool size forced" "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" "PagedPoolSize" "Forces old memory-manager behavior that modern Windows should handle automatically." "Remove with Clean Previous Tweaks." "Memory Priority / RAM tweak pack"
 Test-RegNonZero "Questionable / Old Tweak" "Medium" "System pages forced" "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" "SystemPages" "Forces old memory-manager behavior. Not useful for a high-end Windows gaming PC." "Remove with Clean Previous Tweaks." "Memory Priority / RAM tweak pack"
 Test-RegValue "Questionable / Old Tweak" "Medium" "svchost process-count merge trick" "HKLM:\SYSTEM\ControlSet001\Control" "SvcHostSplitThresholdInKB" 0x33554432 "Makes process count look lower by merging services, reducing isolation. It does not remove real work." "Remove with Clean Previous Tweaks." "32GB RAM / svchost merge pack"
-Test-RegPresent "Questionable / Old Tweak" "Medium" "LanmanServer old network tuning" "HKLM:\System\CurrentControlSet\Services\LanmanServer\Parameters" "SizReqBuf" "SMB server tuning is not Fortnite latency tuning." "Remove with Clean Previous Tweaks." "Network Priority pack"
-Test-RegPresent "Questionable / Old Tweak" "Medium" "LanmanWorkstation cache override" "HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters" "FileInfoCacheEntriesMax" "SMB workstation cache overrides do not improve Fortnite networking." "Remove with Clean Previous Tweaks." "Network Priority pack"
-Test-RegPresent "Questionable / Old Tweak" "Medium" "AFD receive window override" "HKLM:\SYSTEM\CurrentControlSet\Services\AFD\Parameters" "DefaultReceiveWindow" "Socket myth tuning can hurt compatibility and is not needed for Fortnite." "Remove with Clean Previous Tweaks." "Network Priority pack"
-Test-RegPresent "Questionable / Old Tweak" "Medium" "TCP window forced" "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" "TcpWindowSize" "Hard-coded TCP windows are outdated on modern Windows autotuning." "Remove with Clean Previous Tweaks." "Network Priority pack"
-Test-RegValue "Questionable / Old Tweak" "Low" "TCP task offload disabled globally" "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" "DisableTaskOffload" 1 "Global TCP offload overrides are adapter-dependent and often counterproductive." "Remove with Clean Previous Tweaks." "Network Priority pack"
+Test-RegPresent "Questionable / Old Tweak" "Medium" "LanmanServer old network tuning" "HKLM:\System\CurrentControlSet\Services\LanmanServer\Parameters" "SizReqBuf" "SMB server tuning is not Fortnite latency tuning." "Use Restore Network Defaults to reset." "Network Priority pack"
+Test-RegPresent "Questionable / Old Tweak" "Medium" "LanmanWorkstation cache override" "HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters" "FileInfoCacheEntriesMax" "SMB workstation cache overrides do not improve Fortnite networking." "Use Restore Network Defaults to reset." "Network Priority pack"
+Test-RegPresent "Questionable / Old Tweak" "Medium" "AFD receive window override" "HKLM:\SYSTEM\CurrentControlSet\Services\AFD\Parameters" "DefaultReceiveWindow" "Socket myth tuning can hurt compatibility and is not needed for Fortnite." "Use Restore Network Defaults to reset." "Network Priority pack"
+Test-RegPresent "Questionable / Old Tweak" "Medium" "TCP window forced" "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" "TcpWindowSize" "Hard-coded TCP windows are outdated on modern Windows autotuning." "Use Restore Network Defaults to reset." "Network Priority pack"
+Test-RegValue "Questionable / Old Tweak" "Low" "TCP task offload disabled globally" "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" "DisableTaskOffload" 1 "Global TCP offload overrides are adapter-dependent and often counterproductive." "Use Restore Network Defaults to reset." "Network Priority pack"
 
 $interfaceRoot = "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces"
 if (Test-Path $interfaceRoot) {
     Get-ChildItem $interfaceRoot -ErrorAction SilentlyContinue | ForEach-Object {
         foreach ($name in @("TCPNoDelay", "TcpAckFrequency", "TcpDelAckTicks")) {
             $value = Get-RegValue $_.PsPath $name
-            if ($null -ne $value) {
-                Add-Finding "Questionable / Old Tweak" "Low" "Per-interface TCP latency value" "$($_.PSChildName)\$name = $value" "Often copied from old gaming guides. It may be harmless, but it is not a guaranteed Fortnite improvement." "Remove with Clean Previous Tweaks if you want a clean baseline." "Network latency myth pack"
-            }
+if ($null -ne $value) {
+    Add-Finding "Questionable / Old Tweak" "Low" "Per-interface TCP latency value" "$($_.PSChildName)\$name = $value" "Often copied from old gaming guides. It may be harmless, but it is not a guaranteed Fortnite improvement." "Use Restore Network Defaults to reset." "Network latency myth pack"
+}
         }
     }
 }
@@ -300,7 +300,8 @@ foreach ($category in $categoryOrder) {
 }
 
 if ($summary["Dangerous"] -gt 0 -or $summary["Questionable / Old Tweak"] -gt 0) {
-    Write-Host "Use 'Clean previous tweaks' to remove known registry/network/BCD leftovers after reviewing the report." -ForegroundColor Yellow
+    Write-Host "Use 'Clean previous tweaks' to remove known registry/BCD leftovers after reviewing the report." -ForegroundColor Yellow
+    Write-Host "Use 'Restore network defaults' to fix network issues after reviewing the report." -ForegroundColor Yellow
 }
 if ($summary["Cheat / Ban Risk"] -gt 0) {
     Write-Host "Cheat/ban-risk files are report-only. Remove them manually; the cleaner will not auto-delete those files." -ForegroundColor Red

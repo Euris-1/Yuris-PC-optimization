@@ -52,8 +52,8 @@ const tweaks = [
   {
     title: "Stable Frame Cap",
     icon: "FPS",
-    description: "Targets 860 FPS for a 500 Hz monitor with room up to 900 FPS.",
-    impact: ["860 FPS target", "Frame pacing"]
+    description: "Targets an optimized FPS cap for high-refresh monitors.",
+    impact: ["FPS consistency", "Frame pacing"]
   },
   {
     title: "No Mouse Accel",
@@ -83,7 +83,7 @@ const tweaks = [
     title: "AI Process Guard",
     icon: "AI",
     description: "Continuously closes non-essential apps that respawn mid-session.",
-    impact: ["Cleaner session", "Discord protected"]
+    impact: ["Cleaner session", "Discord / ExitLag protected"]
   },
   {
     title: "Controller Stack Protected",
@@ -323,7 +323,7 @@ function updateMeters() {
   const stabilityBonus = fps >= 820 && fps <= 880 ? 5 : 0;
   const stability = Math.max(52, Math.min(98, baseStability + enabledCount + stabilityBonus - capPenalty));
   const frameTime = 1000 / fps;
-  const displayScanEstimate = 1000 / 500 / 2;
+  const displayScanEstimate = 1000 / 360 / 2; // Neutral default, can be dynamic later
   const engineOverhead = 0.22;
   const stabilityPenalty = (100 - stability) / 90;
   const latency = Math.max(1.05, frameTime * 0.55 + displayScanEstimate + engineOverhead + stabilityPenalty);

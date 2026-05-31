@@ -67,14 +67,14 @@ $displayKeysToPreserve = @(
 
 $preservedDisplayValues = Get-IniValues -Path $target -Keys $displayKeysToPreserve
 
-$fpsCapInput = Read-Host "Enter Fortnite FPS cap, or press Enter for 860"
+$fpsCapInput = Read-Host "Enter Fortnite FPS cap, or press Enter for an optimized default (e.g., 160 for 144Hz, 240 for 165/240Hz, 360 for 360Hz, 860 for 500Hz)"
 if ([string]::IsNullOrWhiteSpace($fpsCapInput)) {
-    $fpsCap = 860
-} elseif ($fpsCapInput -match '^\d+$' -and [int]$fpsCapInput -ge 30 -and [int]$fpsCapInput -le 1000) {
+    $fpsCap = 360 # Neutral default for high refresh
+} elseif ($fpsCapInput -match "^\d+$" -and [int]$fpsCapInput -ge 30 -and [int]$fpsCapInput -le 1000) {
     $fpsCap = [int]$fpsCapInput
 } else {
-    Write-Host "Invalid FPS cap. Using 860."
-    $fpsCap = 860
+    Write-Host "Invalid FPS cap. Using an optimized default."
+    $fpsCap = 360
 }
 
 if (!(Test-Path $targetDir)) {
@@ -110,4 +110,4 @@ Write-Host "Backup folder:"
 Write-Host $backupDir
 Write-Host ""
 Write-Host "Start Fortnite, check your resolution, refresh rate, frame cap, audio devices, and keybinds."
-Write-Host "If Fortnite still shows 60 Hz, set Windows and Fortnite to 500 Hz once, then rerun this installer."
+Write-Host "If Fortnite still shows an incorrect refresh, set Windows and Fortnite to your monitor's refresh rate once, then rerun this installer."
