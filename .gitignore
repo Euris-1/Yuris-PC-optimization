@@ -3,3 +3,6 @@
 **/*.bak
 **/*.tmp
 **/node_modules/
+**/.next/
+**/.next-build/
+**/tsconfig.tsbuildinfo
