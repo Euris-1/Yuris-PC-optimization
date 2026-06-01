@@ -1,6 +1,5 @@
 "use client";
 
-import { Float, Html } from "@react-three/drei";
 import type { RefObject } from "react";
 import { memo, useMemo } from "react";
 import * as THREE from "three";
@@ -13,86 +12,168 @@ interface OptimizerModelProps {
 }
 
 function OptimizerModelComponent({ modelRef, shellRef, isMobile, reducedMotion }: OptimizerModelProps) {
-  const nodePositions = useMemo(() => {
-    const count = isMobile ? 12 : 22;
+  const ribCount = isMobile ? 42 : 92;
+
+  const ribTransforms = useMemo(() => {
+    return Array.from({ length: ribCount }, (_, index) => {
+      const progress = index / (ribCount - 1);
+      const sweep = progress * Math.PI * 2.1 - Math.PI * 0.95;
+      const radius = isMobile ? 2.25 : 3.35;
+      const x = Math.sin(sweep) * radius;
+      const y = Math.cos(progress * Math.PI * 1.35) * (isMobile ? 0.6 : 0.95);
+      const z = (progress - 0.5) * (isMobile ? 5.6 : 8.4);
+      const scaleX = isMobile ? 1.45 : 2.35;
+      const scaleY = isMobile ? 0.74 : 1.08;
+      const scalePulse = 1 + Math.sin(progress * Math.PI * 4) * 0.16;
+      return {
+        position: new THREE.Vector3(x, y, z),
+        rotation: new THREE.Euler(
+          Math.PI / 2 + Math.sin(progress * Math.PI * 2) * 0.22,
+          sweep + Math.PI / 2,
+          Math.sin(progress * Math.PI * 3.2) * 0.34
+        ),
+        scale: new THREE.Vector3(scaleX * scalePulse, scaleY, 1)
+      };
+    });
+  }, [isMobile, ribCount]);
+
+  const finTransforms = useMemo(() => {
+    const count = isMobile ? 28 : 56;
     return Array.from({ length: count }, (_, index) => {
-      const angle = (index / count) * Math.PI * 2;
-      const radius = index % 2 === 0 ? 2.2 : 2.85;
-      const y = Math.sin(index * 1.7) * 0.78;
-      return new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius);
+      const progress = index / (count - 1);
+      const sweep = progress * Math.PI * 2.2 - Math.PI * 0.8;
+      const radius = isMobile ? 2.65 : 3.95;
+      return {
+        position: new THREE.Vector3(
+          Math.sin(sweep) * radius,
+          Math.sin(progress * Math.PI * 1.8) * (isMobile ? 0.42 : 0.78),
+          (progress - 0.5) * (isMobile ? 5.9 : 8.9)
+        ),
+        rotation: new THREE.Euler(
+          Math.sin(progress * Math.PI * 2) * 0.34,
+          sweep,
+          Math.PI / 2 + Math.cos(progress * Math.PI * 2) * 0.28
+        ),
+        scale: new THREE.Vector3(isMobile ? 0.82 : 1.2, isMobile ? 1.9 : 3.25, 1)
+      };
     });
   }, [isMobile]);
 
-  const ringMaterial = useMemo(
+  const ribMaterial = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: "#5cecff",
-        emissive: "#0c6d84",
-        emissiveIntensity: 0.85,
-        metalness: 0.72,
-        roughness: 0.18,
+        color: "#151515",
+        emissive: "#050505",
+        emissiveIntensity: 0.22,
+        metalness: 0.92,
+        roughness: 0.24,
         transparent: true,
-        opacity: 0.86
+        opacity: 0.96
+      }),
+    []
+  );
+
+  const finMaterial = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: "#0b0b0b",
+        emissive: "#020202",
+        emissiveIntensity: 0.1,
+        metalness: 0.75,
+        roughness: 0.34,
+        transparent: true,
+        opacity: 0.62,
+        side: THREE.DoubleSide
       }),
     []
   );
 
   const coreMaterial = useMemo(
     () =>
-      new THREE.MeshPhysicalMaterial({
-        color: "#101826",
-        emissive: "#164a62",
-        emissiveIntensity: 0.48,
-        metalness: 0.68,
-        roughness: 0.22,
-        clearcoat: 0.72,
-        clearcoatRoughness: 0.18
+      new THREE.MeshStandardMaterial({
+        color: "#d8d8d2",
+        emissive: "#4a4a45",
+        emissiveIntensity: 0.08,
+        metalness: 0.82,
+        roughness: 0.2
       }),
     []
   );
 
+  const dustGeometry = useMemo(() => {
+    const count = isMobile ? 260 : 680;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i += 1) {
+      positions[i * 3] = (Math.random() - 0.5) * 16;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 9;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 14;
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    return geometry;
+  }, [isMobile]);
+
+  const tempObject = useMemo(() => new THREE.Object3D(), []);
+
+  const configureInstances = (
+    mesh: THREE.InstancedMesh | null,
+    transforms: Array<{ position: THREE.Vector3; rotation: THREE.Euler; scale: THREE.Vector3 }>
+  ) => {
+    if (!mesh) {
+      return;
+    }
+
+    transforms.forEach((transform, index) => {
+      tempObject.position.copy(transform.position);
+      tempObject.rotation.copy(transform.rotation);
+      tempObject.scale.copy(transform.scale);
+      tempObject.updateMatrix();
+      mesh.setMatrixAt(index, tempObject.matrix);
+    });
+
+    mesh.instanceMatrix.needsUpdate = true;
+  };
+
   return (
-    <group ref={modelRef}>
-      <Float
-        floatIntensity={reducedMotion ? 0 : isMobile ? 0.2 : 0.55}
-        rotationIntensity={reducedMotion ? 0 : isMobile ? 0.08 : 0.22}
-        speed={1.2}
-      >
-        <mesh castShadow receiveShadow material={coreMaterial}>
-          <icosahedronGeometry args={[1.08, 2]} />
-        </mesh>
-
-        <group ref={shellRef}>
-          <mesh rotation={[Math.PI / 2, 0, 0]} material={ringMaterial}>
-            <torusGeometry args={[1.86, 0.025, 16, 144]} />
-          </mesh>
-          <mesh rotation={[1.1, 0.22, 0.45]} material={ringMaterial}>
-            <torusGeometry args={[2.32, 0.018, 16, 144]} />
-          </mesh>
-          <mesh rotation={[0.35, 1.2, -0.2]} material={ringMaterial}>
-            <torusGeometry args={[2.68, 0.014, 16, 144]} />
-          </mesh>
-        </group>
-
-        {!isMobile &&
-          nodePositions.map((position, index) => (
-            <mesh key={index} position={position} material={ringMaterial}>
-              <boxGeometry args={[0.055, 0.42, 0.055]} />
-            </mesh>
-          ))}
-
-        <Html
-          center
-          distanceFactor={8}
-          position={[0, -1.8, 0]}
-          transform
-          wrapperClass="pointer-events-none select-none"
+    <group ref={modelRef} scale={isMobile ? 0.78 : 1}>
+      <group ref={shellRef} rotation={[0.08, 0.18, -0.08]}>
+        <instancedMesh
+          args={[undefined, undefined, ribCount]}
+          castShadow={!isMobile}
+          frustumCulled={false}
+          material={ribMaterial}
+          ref={(mesh) => configureInstances(mesh, ribTransforms)}
+          receiveShadow={!isMobile}
         >
-          <div className="rounded-full border border-cyan-300/25 bg-black/45 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-100 shadow-2xl backdrop-blur-md">
-            Optimization Core
-          </div>
-        </Html>
-      </Float>
+          <torusGeometry args={[1, 0.025, 10, 96]} />
+        </instancedMesh>
+
+        <instancedMesh
+          args={[undefined, undefined, finTransforms.length]}
+          frustumCulled={false}
+          material={finMaterial}
+          ref={(mesh) => configureInstances(mesh, finTransforms)}
+        >
+          <planeGeometry args={[0.035, 1]} />
+        </instancedMesh>
+      </group>
+
+      <mesh material={coreMaterial} position={[0, 0.02, 0.4]} scale={isMobile ? 0.5 : 0.72}>
+        <sphereGeometry args={[0.44, 32, 32]} />
+      </mesh>
+
+      {!reducedMotion && (
+        <points geometry={dustGeometry}>
+          <pointsMaterial
+            color="#f5f1e8"
+            depthWrite={false}
+            opacity={isMobile ? 0.28 : 0.38}
+            size={isMobile ? 0.011 : 0.008}
+            sizeAttenuation
+            transparent
+          />
+        </points>
+      )}
     </group>
   );
 }

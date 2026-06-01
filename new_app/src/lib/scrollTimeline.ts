@@ -31,13 +31,13 @@ function setOverlayOpacity(key: SceneKey, opacity: number) {
 }
 
 function setStaticScene({ scene, isMobile }: Pick<TimelineOptions, "scene" | "isMobile">) {
-  scene.camera.position.set(0, isMobile ? 1.3 : 1.1, isMobile ? 8.8 : 7.4);
+  scene.camera.position.set(0, isMobile ? 0.9 : 0.65, isMobile ? 8.6 : 7);
   scene.camera.lookAt(0, 0, 0);
-  scene.model.rotation.set(0.16, -0.35, 0);
-  scene.model.scale.setScalar(isMobile ? 0.82 : 1);
-  scene.shell.rotation.set(0.2, 0.1, 0);
-  scene.keyLight.intensity = isMobile ? 2.2 : 3.3;
-  scene.rimLight.intensity = isMobile ? 1.4 : 2.4;
+  scene.model.rotation.set(-0.08, -0.55, 0.12);
+  scene.model.scale.setScalar(isMobile ? 0.9 : 1.18);
+  scene.shell.rotation.set(0.08, 0.18, -0.08);
+  scene.keyLight.intensity = isMobile ? 4.6 : 7.8;
+  scene.rimLight.intensity = isMobile ? 2.6 : 4.6;
 }
 
 export function createScrollTimeline(options: TimelineOptions) {
@@ -53,7 +53,7 @@ export function createScrollTimeline(options: TimelineOptions) {
     return () => ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
   }
 
-  const distance = isMobile ? "+=3200" : "+=4400";
+  const distance = isMobile ? "+=3600" : "+=5200";
   const timeline = gsap.timeline({
     defaults: { ease: "none" },
     scrollTrigger: {
@@ -67,45 +67,46 @@ export function createScrollTimeline(options: TimelineOptions) {
   });
 
   // Camera positions and scene timings live here. Tweak these numbers first.
+  // The goal is one continuous cinematic move around the ribbed sculpture.
   timeline
-    .to(scene.camera.position, { x: 0, y: 1.1, z: isMobile ? 8.4 : 7.1, duration: 1 }, 0)
-    .to(scene.model.rotation, { x: 0.18, y: 0.65, z: 0.04, duration: 1 }, 0)
-    .to(scene.model.scale, { x: isMobile ? 0.9 : 1.1, y: isMobile ? 0.9 : 1.1, z: isMobile ? 0.9 : 1.1, duration: 1 }, 0)
-    .to(scene.keyLight, { intensity: isMobile ? 2.5 : 3.8, duration: 1 }, 0)
+    .to(scene.camera.position, { x: 0, y: isMobile ? 0.9 : 0.65, z: isMobile ? 8.4 : 6.8, duration: 1 }, 0)
+    .to(scene.model.rotation, { x: -0.08, y: -0.25, z: 0.12, duration: 1 }, 0)
+    .to(scene.model.scale, { x: isMobile ? 0.92 : 1.2, y: isMobile ? 0.92 : 1.2, z: isMobile ? 0.92 : 1.2, duration: 1 }, 0)
+    .to(scene.keyLight, { intensity: isMobile ? 4.8 : 8.4, duration: 1 }, 0)
     .call(() => setOverlayOpacity("hero", 1), [], 0)
     .call(() => setOverlayOpacity("problem", 0.18), [], 0)
 
-    .to(scene.camera.position, { x: -1.85, y: 1.45, z: isMobile ? 8.1 : 6.3, duration: 1 }, 1)
-    .to(scene.model.rotation, { x: 0.42, y: 1.65, z: -0.18, duration: 1 }, 1)
-    .to(scene.shell.rotation, { x: 0.65, y: -0.55, z: 0.26, duration: 1 }, 1)
-    .to(scene.rimLight, { intensity: isMobile ? 1.8 : 3.4, duration: 1 }, 1)
+    .to(scene.camera.position, { x: -2.45, y: isMobile ? 0.75 : 0.55, z: isMobile ? 7.6 : 5.65, duration: 1 }, 1)
+    .to(scene.model.rotation, { x: 0.16, y: 1.15, z: -0.18, duration: 1 }, 1)
+    .to(scene.shell.rotation, { x: 0.28, y: -0.35, z: 0.24, duration: 1 }, 1)
+    .to(scene.rimLight, { intensity: isMobile ? 3.1 : 6.2, duration: 1 }, 1)
     .call(() => {
       setOverlayOpacity("hero", 0.12);
       setOverlayOpacity("problem", 1);
     }, [], 1)
 
-    .to(scene.camera.position, { x: 0.2, y: 0.74, z: isMobile ? 6.6 : 4.65, duration: 1 }, 2)
-    .to(scene.model.rotation, { x: -0.04, y: 3.18, z: 0.08, duration: 1 }, 2)
-    .to(scene.model.scale, { x: isMobile ? 1.05 : 1.35, y: isMobile ? 1.05 : 1.35, z: isMobile ? 1.05 : 1.35, duration: 1 }, 2)
-    .to(scene.keyLight, { intensity: isMobile ? 3.2 : 5.4, duration: 1 }, 2)
+    .to(scene.camera.position, { x: 0.35, y: isMobile ? 0.38 : 0.18, z: isMobile ? 5.8 : 3.75, duration: 1 }, 2)
+    .to(scene.model.rotation, { x: -0.28, y: 2.85, z: 0.22, duration: 1 }, 2)
+    .to(scene.model.scale, { x: isMobile ? 1.05 : 1.42, y: isMobile ? 1.05 : 1.42, z: isMobile ? 1.05 : 1.42, duration: 1 }, 2)
+    .to(scene.keyLight, { intensity: isMobile ? 5.8 : 11.5, duration: 1 }, 2)
     .call(() => {
       setOverlayOpacity("problem", 0.12);
       setOverlayOpacity("reveal", 1);
     }, [], 2)
 
-    .to(scene.camera.position, { x: 2.1, y: 1.25, z: isMobile ? 8.2 : 6.15, duration: 1 }, 3)
-    .to(scene.model.rotation, { x: 0.26, y: 4.7, z: 0.22, duration: 1 }, 3)
-    .to(scene.shell.rotation, { x: -0.2, y: 1.7, z: -0.22, duration: 1 }, 3)
-    .to(scene.rimLight, { intensity: isMobile ? 2 : 3.7, duration: 1 }, 3)
+    .to(scene.camera.position, { x: 2.7, y: isMobile ? 0.95 : 0.82, z: isMobile ? 6.9 : 4.95, duration: 1 }, 3)
+    .to(scene.model.rotation, { x: 0.1, y: 4.35, z: 0.36, duration: 1 }, 3)
+    .to(scene.shell.rotation, { x: -0.24, y: 1.35, z: -0.34, duration: 1 }, 3)
+    .to(scene.rimLight, { intensity: isMobile ? 3.4 : 6.8, duration: 1 }, 3)
     .call(() => {
       setOverlayOpacity("reveal", 0.12);
       setOverlayOpacity("features", 1);
     }, [], 3)
 
-    .to(scene.camera.position, { x: 0, y: 1.05, z: isMobile ? 8.6 : 7.2, duration: 1 }, 4)
-    .to(scene.model.rotation, { x: 0.08, y: 6.2, z: 0, duration: 1 }, 4)
-    .to(scene.model.scale, { x: isMobile ? 0.92 : 1.08, y: isMobile ? 0.92 : 1.08, z: isMobile ? 0.92 : 1.08, duration: 1 }, 4)
-    .to(scene.keyLight, { intensity: isMobile ? 2.4 : 3.4, duration: 1 }, 4)
+    .to(scene.camera.position, { x: 0.1, y: isMobile ? 1.15 : 1.05, z: isMobile ? 8.7 : 7.25, duration: 1 }, 4)
+    .to(scene.model.rotation, { x: -0.04, y: 6.1, z: 0.08, duration: 1 }, 4)
+    .to(scene.model.scale, { x: isMobile ? 0.94 : 1.16, y: isMobile ? 0.94 : 1.16, z: isMobile ? 0.94 : 1.16, duration: 1 }, 4)
+    .to(scene.keyLight, { intensity: isMobile ? 4.2 : 7.2, duration: 1 }, 4)
     .call(() => {
       setOverlayOpacity("features", 0.12);
       setOverlayOpacity("cta", 1);

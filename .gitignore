@@ -2,7 +2,10 @@
 **/Backups/
 **/*.bak
 **/*.tmp
+**/*.log
 **/node_modules/
 **/.next/
 **/.next-build/
 **/tsconfig.tsbuildinfo
+new_app/Desktop*.mp4
+new_app/video-thumbs/

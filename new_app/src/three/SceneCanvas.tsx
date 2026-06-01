@@ -1,6 +1,6 @@
 "use client";
 
-import { AdaptiveDpr, Environment, Sparkles } from "@react-three/drei";
+import { AdaptiveDpr, Environment } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { memo, useEffect, useRef } from "react";
 import * as THREE from "three";
@@ -41,19 +41,27 @@ function SceneContent({ isMobile, reducedMotion, onReady }: SceneCanvasProps) {
       return;
     }
 
-    const speed = isMobile ? 0.18 : 0.34;
+    const speed = isMobile ? 0.055 : 0.11;
     shellRef.current.rotation.y += delta * speed;
-    modelRef.current.rotation.z += Math.sin(performance.now() * 0.00045) * delta * 0.015;
+    modelRef.current.rotation.z += Math.sin(performance.now() * 0.00032) * delta * 0.006;
   });
 
   return (
     <>
-      <color attach="background" args={["#03060c"]} />
-      <fog attach="fog" args={["#03060c", 8, 22]} />
+      <color attach="background" args={["#010101"]} />
+      <fog attach="fog" args={["#010101", 5.5, 16]} />
 
-      <ambientLight intensity={isMobile ? 0.22 : 0.3} />
-      <pointLight ref={keyLightRef} color="#79f4ff" intensity={3.2} position={[3.4, 3.2, 4.6]} />
-      <pointLight ref={rimLightRef} color="#2f8cff" intensity={2.1} position={[-4.2, -1.4, -2.8]} />
+      <ambientLight intensity={isMobile ? 0.12 : 0.16} />
+      <spotLight
+        angle={0.48}
+        castShadow={!isMobile}
+        color="#f1f0e8"
+        intensity={isMobile ? 8 : 12}
+        penumbra={0.72}
+        position={[0.4, 5.8, 3.6]}
+      />
+      <pointLight ref={keyLightRef} color="#ffffff" intensity={isMobile ? 4.6 : 7.8} position={[2.8, 2.4, 4.3]} />
+      <pointLight ref={rimLightRef} color="#8d969d" intensity={isMobile ? 2.6 : 4.6} position={[-4.8, -0.3, -2.9]} />
 
       <OptimizerModel
         isMobile={isMobile}
@@ -62,11 +70,7 @@ function SceneContent({ isMobile, reducedMotion, onReady }: SceneCanvasProps) {
         shellRef={shellRef}
       />
 
-      {!isMobile && !reducedMotion && (
-        <Sparkles color="#7bf4ff" count={48} opacity={0.5} scale={[7, 3.2, 7]} size={1.4} speed={0.22} />
-      )}
-
-      <Environment preset="night" />
+      <Environment preset="city" environmentIntensity={0.18} />
     </>
   );
 }
@@ -77,9 +81,13 @@ export function SceneCanvas(props: SceneCanvasProps) {
   return (
     <div className="fixed inset-0 z-0">
       <Canvas
-        camera={{ fov: 38, position: [0, props.isMobile ? 1.3 : 1.1, props.isMobile ? 8.8 : 7.4] }}
+        camera={{ fov: props.isMobile ? 45 : 36, position: [0, props.isMobile ? 0.9 : 0.65, props.isMobile ? 8.6 : 7] }}
         dpr={props.isMobile ? [1, 1.4] : [1, 1.8]}
         gl={{ antialias: !props.isMobile, alpha: false, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => {
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 0.92;
+        }}
         shadows={!props.isMobile}
       >
         <AdaptiveDpr pixelated />
