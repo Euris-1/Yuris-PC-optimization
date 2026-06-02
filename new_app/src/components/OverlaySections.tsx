@@ -1,40 +1,62 @@
 "use client";
 
-import { ArrowUpRight, RotateCcw, ShieldCheck, Zap } from "lucide-react";
-import { memo } from "react";
+import { ArrowUpRight, ExternalLink, ShieldCheck } from "lucide-react";
 import type { ReactNode } from "react";
+import { memo, useEffect, useState } from "react";
+import { GlassCTA } from "@/components/GlassCTA";
+import { PreLandingIntro } from "@/components/PreLandingIntro";
 
-const productSteps = [
-  "Safe Windows layer",
-  "Fortnite max FPS mode",
-  "Live session optimizer",
-  "One-click restore"
-];
+const repoUrl = "https://github.com/Euris-1/Yuris-PC-optimization";
+
+const navButton =
+  "inline-flex min-h-9 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] px-4 text-[11px] font-semibold text-white/76 backdrop-blur-xl transition hover:border-cyan-200/30 hover:bg-cyan-200/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 active:scale-[0.98]";
+
+const safetyCards = ["No UAC destruction", "No DNS/proxy corruption", "No random service killing", "Restore path ready"];
+const flowSteps = ["Snapshot system state", "Apply gaming preset", "Restore normal behavior"];
+const proofItems = ["Average FPS", "1% lows", "Input latency", "Boot impact", "Network stability"];
 
 function NavBar() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const updateVisibility = () => {
+      setIsVisible(window.scrollY > window.innerHeight * 0.72);
+    };
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
+  }, []);
+
   return (
-    <header className="fixed left-0 right-0 top-0 z-30 px-5 py-5 sm:px-8">
+    <header
+      className={`fixed top-0 z-30 w-full px-5 py-5 transition duration-500 sm:px-8 ${
+        isVisible ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0"
+      }`}
+    >
       <nav className="mx-auto flex max-w-7xl items-center justify-between">
-        <a className="font-serif text-lg tracking-[-0.04em] text-white" href="#hero">
+        <a
+          className="font-serif text-lg tracking-[-0.04em] text-white/90 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200"
+          href="#intro"
+        >
           Cold Tweaks
         </a>
-        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-black/30 p-1 text-[11px] text-white/70 backdrop-blur-xl sm:flex">
-          <a className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" href="#problem">
-            Why
+        <div className="flex items-center gap-2">
+          <a className={`${navButton} hidden sm:inline-flex`} href="#safety">
+            Safety
           </a>
-          <a className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" href="#reveal">
+          <a className={`${navButton} hidden sm:inline-flex`} href="#flow">
             Flow
           </a>
-          <a className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white" href="#features">
-            Restore
+          <a className="inline-flex min-h-9 items-center justify-center rounded-full bg-white px-4 text-[11px] font-semibold text-black shadow-[0_0_30px_rgba(0,213,255,0.12)] transition hover:bg-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 active:scale-[0.98]" href="#launch">
+            Join Early Access
           </a>
         </div>
-        <a
-          className="inline-flex h-9 items-center gap-2 rounded-full bg-white px-4 text-[11px] font-semibold text-black transition hover:bg-neutral-200"
-          href="#cta"
-        >
-          Launch <ArrowUpRight aria-hidden="true" size={14} />
-        </a>
       </nav>
     </header>
   );
@@ -60,19 +82,19 @@ function SectionShell({
   const alignClass =
     align === "center" ? "mx-auto text-center" : align === "right" ? "ml-auto text-right" : "";
   const titleClass = large
-    ? "max-w-5xl font-serif text-[clamp(4.3rem,11vw,10.5rem)] font-normal leading-[0.78] tracking-[-0.055em]"
-    : "max-w-4xl font-serif text-[clamp(3.6rem,8vw,8rem)] font-normal leading-[0.82] tracking-[-0.055em]";
+    ? "max-w-5xl font-serif text-[clamp(3.7rem,8.6vw,8.6rem)] font-normal leading-[0.84] tracking-[-0.055em]"
+    : "max-w-4xl font-serif text-[clamp(3.2rem,7vw,7rem)] font-normal leading-[0.86] tracking-[-0.055em]";
 
   return (
     <section
-      className="relative flex min-h-screen items-center px-5 py-28 sm:px-8 lg:px-14"
+      className="relative flex min-h-screen items-center px-5 py-32 sm:px-8 lg:px-14"
       data-scene={id}
       id={id}
     >
       <div className={`scene-copy ${alignClass}`} data-scene-copy={id}>
-        <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.36em] text-white/55">{eyebrow}</p>
-        <h1 className={`${titleClass} text-white`}>{title}</h1>
-        <p className="mt-7 max-w-xl text-sm leading-7 text-white/62 sm:text-base">{body}</p>
+        <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.36em] text-white/46">{eyebrow}</p>
+        <h2 className={`${titleClass} text-white`}>{title}</h2>
+        <p className="mt-8 max-w-xl text-sm leading-7 text-white/58 sm:text-base">{body}</p>
         {children}
       </div>
     </section>
@@ -82,44 +104,53 @@ function SectionShell({
 function OverlaySectionsComponent() {
   return (
     <div className="relative z-10">
+      <PreLandingIntro />
       <NavBar />
 
       <SectionShell
-        body="A premium optimizer control center for competitive Fortnite players chasing stable frame pacing on 240Hz, 360Hz, and beyond."
-        eyebrow="Gaming Performance System"
+        body="Cold Tweaks applies performance-focused presets, protects critical Windows services, and keeps recovery paths ready before and after gaming."
+        eyebrow="Main Experience"
         id="hero"
         large
-        title="Maximum FPS mode."
+        title="Safe Fortnite optimization without breaking Windows."
       >
-        <div className="mt-9 flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-white/55">
-          <span>Scroll</span>
-          <span className="h-px w-16 bg-white/30" />
-          <span>Enter the flow</span>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <GlassCTA href="#launch" primary>
+            Join Early Access <ArrowUpRight aria-hidden="true" size={16} />
+          </GlassCTA>
+          <GlassCTA href="#safety">
+            View Safety <ShieldCheck aria-hidden="true" size={16} />
+          </GlassCTA>
         </div>
       </SectionShell>
 
       <SectionShell
         align="right"
-        body="Old tweak packs bury customers in files. This experience turns the exact game-day sequence into one clear path."
-        eyebrow="The Problem"
-        id="problem"
-        title="No guessing before a match."
-      />
+        body="Most tweak packs chase FPS by breaking the system. Cold Tweaks is built around controlled changes, reversible presets, and clear recovery."
+        eyebrow="Safety"
+        id="safety"
+        title="Built to avoid dangerous tweak-pack behavior."
+      >
+        <div className="mt-10 grid max-w-xl gap-3 sm:grid-cols-2">
+          {safetyCards.map((card) => (
+            <div className="border-t border-white/12 py-4 text-sm text-white/66" key={card}>
+              {card}
+            </div>
+          ))}
+        </div>
+      </SectionShell>
 
       <SectionShell
-        body="The customer chooses the session: apply the safe baseline, install the Fortnite profile, start live optimization, then verify."
-        eyebrow="Product Reveal"
-        id="reveal"
-        title="One control center. One sequence."
+        body="A clean game-day path: capture the current state, apply the gaming preset, then bring the PC back to normal after the session."
+        eyebrow="Flow"
+        id="flow"
+        title="Optimize. Play. Restore."
       >
-        <div className="mt-10 grid max-w-2xl grid-cols-1 gap-2 sm:grid-cols-2">
-          {productSteps.map((step, index) => (
-            <div
-              className="flex min-h-14 items-center justify-between border-t border-white/15 bg-white/[0.025] px-1 py-4 text-sm text-white/78 backdrop-blur-sm"
-              key={step}
-            >
+        <div className="mt-10 max-w-xl divide-y divide-white/12 border-y border-white/12">
+          {flowSteps.map((step, index) => (
+            <div className="flex items-center justify-between py-4 text-sm text-white/66" key={step}>
               <span>{step}</span>
-              <span className="font-mono text-xs text-white/35">0{index + 1}</span>
+              <span className="font-mono text-xs text-white/28">0{index + 1}</span>
             </div>
           ))}
         </div>
@@ -127,37 +158,35 @@ function OverlaySectionsComponent() {
 
       <SectionShell
         align="right"
-        body="After gaming, the restore path is visible: return paused services, close temporary optimizer processes, restore normal startup behavior, and verify the PC is back to daily mode."
-        eyebrow="After Gaming"
-        id="features"
-        title="Restore mode is part of the product."
+        body="Benchmark data coming soon. Measured results will be added after controlled testing."
+        eyebrow="Proof"
+        id="proof"
+        title="Measured performance, not guesses."
       >
-        <div className="mt-10 flex justify-end gap-3 text-left">
-          <div className="max-w-[12rem] border-t border-white/15 pt-4">
-            <RotateCcw aria-hidden="true" className="mb-4 text-white/70" size={20} />
-            <p className="text-sm leading-6 text-white/58">Clear end-of-session reset.</p>
-          </div>
-          <div className="max-w-[12rem] border-t border-white/15 pt-4">
-            <ShieldCheck aria-hidden="true" className="mb-4 text-white/70" size={20} />
-            <p className="text-sm leading-6 text-white/58">Safe defaults stay protected.</p>
-          </div>
+        <div className="mt-10 grid max-w-xl gap-3 sm:grid-cols-2">
+          {proofItems.map((item) => (
+            <div className="border-t border-white/12 py-4" key={item}>
+              <p className="text-sm font-semibold text-white/74">{item}</p>
+              <p className="mt-2 text-xs text-white/38">Benchmark data coming soon.</p>
+            </div>
+          ))}
         </div>
       </SectionShell>
 
       <SectionShell
         align="center"
-        body="The website should sell the feeling first, then guide the customer into the optimizer flow without confusion."
-        eyebrow="Cold Tweaks"
-        id="cta"
-        title="Built for serious sessions."
+        body="Customers should know what gets optimized, what stays protected, and how to return the machine to normal."
+        eyebrow="Launch"
+        id="launch"
+        title="Performance tweaks should be reversible."
       >
-        <div className="mt-10 flex justify-center">
-          <a
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-black transition hover:bg-neutral-200"
-            href="#hero"
-          >
-            Replay <Zap aria-hidden="true" size={16} />
-          </a>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <GlassCTA href="#launch" primary>
+            Join Early Access <ArrowUpRight aria-hidden="true" size={16} />
+          </GlassCTA>
+          <GlassCTA external href={repoUrl}>
+            View GitHub <ExternalLink aria-hidden="true" size={16} />
+          </GlassCTA>
         </div>
       </SectionShell>
     </div>

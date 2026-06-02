@@ -60,7 +60,7 @@ export function ScrollExperience() {
   return (
     <div ref={containerRef}>
       <SceneCanvas isMobile={isMobile} onReady={handleSceneReady} reducedMotion={reducedMotion} />
-      <div className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(circle_at_50%_38%,rgba(255,255,255,0.08),transparent_28%),linear-gradient(90deg,rgba(0,0,0,0.72)_0%,rgba(0,0,0,0.08)_48%,rgba(0,0,0,0.72)_100%)]" />
+      <div className="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(circle_at_50%_38%,rgba(224,248,255,0.1),transparent_30%),linear-gradient(90deg,rgba(0,0,0,0.66)_0%,rgba(0,0,0,0.18)_48%,rgba(0,0,0,0.7)_100%),linear-gradient(180deg,rgba(184,196,206,0.12),rgba(0,0,0,0.64))]" />
       <div className="film-grain pointer-events-none fixed inset-0 z-[2]" />
       <OverlaySections />
     </div>

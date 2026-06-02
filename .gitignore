@@ -7,5 +7,13 @@
 **/.next/
 **/.next-build/
 **/tsconfig.tsbuildinfo
+new_app/*.png
 new_app/Desktop*.mp4
+new_app/components/
 new_app/video-thumbs/
+chrome-video-profile/
+edge-video-profile/
+video-thumb.png
+new_app-video-thumb.png
+video_frame_capture.html
+video_inspect.html
