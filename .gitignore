@@ -4,6 +4,8 @@
 **/*.tmp
 **/*.log
 **/node_modules/
+**/dist/
+**/release/
 **/.next/
 **/.next-build/
 **/tsconfig.tsbuildinfo
@@ -17,3 +19,4 @@ video-thumb.png
 new_app-video-thumb.png
 video_frame_capture.html
 video_inspect.html
+Yuris-PC-optimization/

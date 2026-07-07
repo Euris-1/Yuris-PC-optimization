@@ -1,0 +1,71 @@
+{
+  "name": "cold-tweaks-control-center",
+  "version": "1.1.0",
+  "private": true,
+  "author": "Yuris PC Optimization",
+  "description": "Cold Tweaks Windows gaming optimization control center",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.yuris.coldtweaks",
+    "npmRebuild": false,
+    "electronDist": "node_modules/electron/dist",
+    "productName": "Cold Tweaks",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "files": [
+      "desktop/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": ".",
+        "to": "control-center",
+        "filter": [
+          "index.html",
+          "styles.css",
+          "app.js",
+          "server.ps1",
+          "assets/**/*"
+        ]
+      },
+      {
+        "from": "../_Recommended Safe Tweaks",
+        "to": "safe-tweaks",
+        "filter": [
+          "**/*",
+          "!Backups/**/*",
+          "!Reports/**/*"
+        ]
+      },
+      {
+        "from": "../11 Fortnite Optimization",
+        "to": "11 Fortnite Optimization",
+        "filter": [
+          "GameUserSettings_Optimized_2026.ini"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "devDependencies": {
+    "electron": "^43.0.0",
+    "electron-builder": "^26.15.3"
+  }
+}

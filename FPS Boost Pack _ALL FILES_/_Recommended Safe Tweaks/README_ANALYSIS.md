@@ -77,7 +77,7 @@ If the PC is around 380-400 processes, the biggest reduction is not Windows serv
 
 Use `_Recommended Safe Tweaks\7 Audit Processes For Gaming.bat` to create a report of the current process count and biggest process families.
 
-Use `_Recommended Safe Tweaks\12 Start AI Gaming Optimizer.bat` for the current recommended gaming-session agent. It continuously scores running processes and closes non-essential apps that respawn. It keeps HID, GameInput, Bluetooth, Xbox controller, audio, network, GPU, security, Epic/Fortnite, anti-cheat, and Discord protected while targeting browsers, Steam helpers, VS Code, Office, Teams, WhatsApp, local AI apps, shell extras, search surfaces, RGB suites, and update/indexing services.
+Use `_Recommended Safe Tweaks\12 Start AI Gaming Optimizer.bat` for the current recommended gaming-session monitor. It observes Fortnite startup and shutdown only. It does not disable services, force process priority, or fight respawning Windows processes. Use `_Recommended Safe Tweaks\4 Start Aggressive Gaming Session.bat` only when you explicitly want a temporary service cleanup and understand the tradeoffs.
 
 Older one-shot cleanup scripts are still kept in this folder as fallbacks, but the web app now promotes the AI Gaming Optimizer instead.
 
@@ -105,7 +105,7 @@ The new `10 Apply Aim Input Optimizer.bat` keeps the useful parts in one script:
 
 See `TM_AIM_PACK_ANALYSIS.md` for the review of the added `Tm aim pack` folder. The short version: do not integrate it directly. Its useful ideas are already covered safely, and many of its files are risky, misleading, malware/PUP-adjacent, or too close to cheat-style marketing.
 
-Use a frame cap that your PC can hold in fights. For a high-end PC on a 500 Hz monitor, 860 FPS is an aggressive competitive target if it stays stable during fights. Use the 900 FPS range for stress testing, but do not keep 900 if it raises heat, fan noise, or 1% low instability.
+Use a frame cap that your PC can hold in fights. Start at 360 FPS on a 360 Hz display and validate in a real match. Higher custom caps are stress-test targets only; keep them only when average FPS, 1% lows, and frametime are all stable.
 
 ## Tweaks I Would Avoid Running
 
@@ -117,3 +117,4 @@ Avoid these unless you fully understand and accept the tradeoffs:
 - `4 Clean\1 Clean.bat`
 
 The safe scripts in this folder are intentionally smaller and reversible.
+
