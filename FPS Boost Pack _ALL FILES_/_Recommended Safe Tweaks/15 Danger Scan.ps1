@@ -130,6 +130,7 @@ Test-RegValue "Questionable / Old Tweak" "Medium" "Paging executive disabled" "H
 Test-RegNonZero "Questionable / Old Tweak" "Medium" "Paged pool size forced" "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" "PagedPoolSize" "Forces old memory-manager behavior that modern Windows should handle automatically." "Remove with Clean Previous Tweaks." "Memory Priority / RAM tweak pack"
 Test-RegNonZero "Questionable / Old Tweak" "Medium" "System pages forced" "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management" "SystemPages" "Forces old memory-manager behavior. Not useful for a high-end Windows gaming PC." "Remove with Clean Previous Tweaks." "Memory Priority / RAM tweak pack"
 Test-RegValue "Questionable / Old Tweak" "Medium" "svchost process-count merge trick" "HKLM:\SYSTEM\ControlSet001\Control" "SvcHostSplitThresholdInKB" 0x33554432 "Makes process count look lower by merging services, reducing isolation. It does not remove real work." "Remove with Clean Previous Tweaks." "32GB RAM / svchost merge pack"
+Test-RegValue "Questionable / Old Tweak" "Low" "Legacy resolver priority override" "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\ServiceProvider" "DnsPriority" 6 "Changes name-resolution provider priority numbers but does not improve Fortnite render FPS or packet latency." "Use Restore Network Defaults to restore Windows resolver priorities." "OverallShotGun / legacy network pack"
 Test-RegPresent "Questionable / Old Tweak" "Medium" "LanmanServer old network tuning" "HKLM:\System\CurrentControlSet\Services\LanmanServer\Parameters" "SizReqBuf" "SMB server tuning is not Fortnite latency tuning." "Use Restore Network Defaults to reset." "Network Priority pack"
 Test-RegPresent "Questionable / Old Tweak" "Medium" "LanmanWorkstation cache override" "HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters" "FileInfoCacheEntriesMax" "SMB workstation cache overrides do not improve Fortnite networking." "Use Restore Network Defaults to reset." "Network Priority pack"
 Test-RegPresent "Questionable / Old Tweak" "Medium" "AFD receive window override" "HKLM:\SYSTEM\CurrentControlSet\Services\AFD\Parameters" "DefaultReceiveWindow" "Socket myth tuning can hurt compatibility and is not needed for Fortnite." "Use Restore Network Defaults to reset." "Network Priority pack"
@@ -310,4 +311,3 @@ if ($summary["Cheat / Ban Risk"] -gt 0) {
 Write-Host ""
 Write-Host "Report saved to:"
 Write-Host $reportPath
-

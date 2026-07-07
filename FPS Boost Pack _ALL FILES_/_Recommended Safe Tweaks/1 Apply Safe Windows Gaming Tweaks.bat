@@ -63,26 +63,8 @@ Reg.exe add "HKCU\Control Panel\Accessibility\StickyKeys" /v "Flags" /t REG_SZ /
 Reg.exe add "HKCU\Control Panel\Accessibility\Keyboard Response" /v "Flags" /t REG_SZ /d "0" /f
 Reg.exe add "HKCU\Control Panel\Accessibility\ToggleKeys" /v "Flags" /t REG_SZ /d "0" /f
 
-rem Common Multimedia Class Scheduler gaming values.
-Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" /v "NetworkThrottlingIndex" /t REG_DWORD /d "4294967295" /f
-Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" /v "SystemResponsiveness" /t REG_DWORD /d "0" /f
-
-rem Disable power throttling for foreground responsiveness.
-Reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Power\PowerThrottling" /v "PowerThrottlingOff" /t REG_DWORD /d "1" /f
-
-rem Keep Windows maintenance out of the middle of the gaming session.
-Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Schedule\Maintenance" /v "MaintenanceDisabled" /t REG_DWORD /d "1" /f
-
-rem Give Fortnite high CPU priority without touching system-wide scheduler internals.
-Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\FortniteClient-Win64-Shipping.exe\PerfOptions" /v "CpuPriorityClass" /t REG_DWORD /d "3" /f
-
-rem Use Windows High Performance plan. This is more compatible than broad hidden power registry edits.
-powercfg -setactive SCHEME_MIN >nul 2>&1
-
-rem Disable USB selective suspend on the active plan for wired controllers/headsets.
-powercfg -setacvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0 >nul 2>&1
-powercfg -setdcvalueindex SCHEME_CURRENT 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0 >nul 2>&1
-powercfg -setactive SCHEME_CURRENT >nul 2>&1
+rem Leave scheduler priority, service startup, and power-plan behavior under Windows
+rem control. Persistent overrides caused frame-time instability on the reference PC.
 
 echo.
 echo Done. Reboot before testing Fortnite.
@@ -90,4 +72,3 @@ echo Backups were saved in:
 echo %BACKUP_DIR%
 pause
 exit /b 0
-

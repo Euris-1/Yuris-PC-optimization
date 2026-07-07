@@ -1,105 +1,31 @@
 const canvas = document.getElementById("performanceCanvas");
 const ctx = canvas.getContext("2d");
-const fpsCap = document.getElementById("fpsCap");
-const fpsValue = document.getElementById("fpsValue");
-const latencyValue = document.getElementById("latencyValue");
-const stabilityValue = document.getElementById("stabilityValue");
-const riskValue = document.getElementById("riskValue");
-const dialProgress = document.getElementById("dialProgress");
-const tweakGrid = document.getElementById("tweakGrid");
-const copyConfig = document.getElementById("copyConfig");
-const configSnippet = document.getElementById("configSnippet");
 const toast = document.getElementById("toast");
 const actionButtons = document.querySelectorAll(".action-button");
 const viewButtons = document.querySelectorAll("[data-view]");
 const viewPanels = document.querySelectorAll("[data-view-panel]");
 const query = new URLSearchParams(window.location.search);
 const controlToken = query.get("token");
-const canRunActions = window.location.protocol.startsWith("http") && controlToken;
+const desktopBridge = window.coldTweaks;
+const canRunActions = Boolean(desktopBridge) || (window.location.protocol.startsWith("http") && controlToken);
 const root = document.documentElement;
+const ambientVideo = document.querySelector(".ambient-video");
+const benchmarkOverviewState = document.getElementById("benchmarkOverviewState");
+const overviewAverageFps = document.getElementById("overviewAverageFps");
+const overviewOnePercentLow = document.getElementById("overviewOnePercentLow");
+const overviewP99FrameTime = document.getElementById("overviewP99FrameTime");
+const benchmarkVerdict = document.getElementById("benchmarkVerdict");
+const benchmarkVerdictDetail = document.getElementById("benchmarkVerdictDetail");
+const benchmarkAverageFps = document.getElementById("benchmarkAverageFps");
+const benchmarkOnePercentLow = document.getElementById("benchmarkOnePercentLow");
+const benchmarkP99 = document.getElementById("benchmarkP99");
+const benchmarkDeviation = document.getElementById("benchmarkDeviation");
+const benchmarkAverageDelta = document.getElementById("benchmarkAverageDelta");
+const benchmarkLowDelta = document.getElementById("benchmarkLowDelta");
+const benchmarkP99Delta = document.getElementById("benchmarkP99Delta");
+const benchmarkDeviationDelta = document.getElementById("benchmarkDeviationDelta");
+const refreshBenchmark = document.getElementById("refreshBenchmark");
 
-const modes = {
-  balanced: {
-    enabled: ["Game DVR Off", "Low Latency", "Stable Frame Cap", "No Mouse Accel", "Danger Scan"],
-    stability: 78,
-    risk: "Low"
-  },
-  competitive: {
-    enabled: ["Game DVR Off", "Low Latency", "Stable Frame Cap", "No Mouse Accel", "High Performance Power", "Fortnite High Priority", "Danger Scan"],
-    stability: 88,
-    risk: "Low"
-  },
-  maximum: {
-    enabled: ["Game DVR Off", "Low Latency", "Stable Frame Cap", "No Mouse Accel", "High Performance Power", "Fortnite High Priority", "Danger Scan", "Transparency Off", "Accessibility Hotkeys Off"],
-    stability: 94,
-    risk: "Low"
-  }
-};
-
-const tweaks = [
-  {
-    title: "Game DVR Off",
-    icon: "REC",
-    description: "Stops Windows capture hooks from competing with Fortnite.",
-    impact: ["FPS consistency", "Less background load"]
-  },
-  {
-    title: "Low Latency",
-    icon: "MS",
-    description: "Keeps Fortnite low input latency enabled in the optimized profile.",
-    impact: ["Aim feel", "Input response"]
-  },
-  {
-    title: "Stable Frame Cap",
-    icon: "FPS",
-    description: "Targets an optimized FPS cap for high-refresh monitors.",
-    impact: ["FPS consistency", "Frame pacing"]
-  },
-  {
-    title: "No Mouse Accel",
-    icon: "IN",
-    description: "Disables Windows and Fortnite mouse acceleration for consistency.",
-    impact: ["Aim consistency", "Controller-safe"]
-  },
-  {
-    title: "High Performance Power",
-    icon: "PWR",
-    description: "Uses the compatible Windows high performance power profile.",
-    impact: ["CPU clocks", "Responsiveness"]
-  },
-  {
-    title: "Fortnite High Priority",
-    icon: "CPU",
-    description: "Raises Fortnite CPU priority without global scheduler hacks.",
-    impact: ["CPU focus", "Less hitching"]
-  },
-  {
-    title: "Previous Tweak Scan",
-    icon: "SCAN",
-    description: "Classifies old tweaks as safe overlap, questionable, dangerous, or cheat/ban-risk before cleanup.",
-    impact: ["Inventory", "Trust"]
-  },
-  {
-    title: "AI Process Guard",
-    icon: "AI",
-    description: "Continuously closes non-essential apps that respawn mid-session.",
-    impact: ["Cleaner session", "Discord / ExitLag protected"]
-  },
-  {
-    title: "Controller Stack Protected",
-    icon: "PAD",
-    description: "Keeps HID, GameInput, Bluetooth, Xbox, audio, and network services safe.",
-    impact: ["Controller safe", "No input breakage"]
-  },
-  {
-    title: "Risky Tweaks Blocked",
-    icon: "SAFE",
-    description: "Avoids UAC disable, BCD timer edits, memory myths, and random service killing.",
-    impact: ["Stability", "Security"]
-  }
-];
-
-let selectedMode = "maximum";
 let particles = [];
 let toastTimer = 0;
 let mouse = {
@@ -107,11 +33,6 @@ let mouse = {
   y: window.innerHeight * 0.5,
   tx: window.innerWidth * 0.5,
   ty: window.innerHeight * 0.5
-};
-let displayed = {
-  fps: 860,
-  latency: 2.1,
-  stability: 94
 };
 
 function showToast(message) {
@@ -143,13 +64,31 @@ function resizeCanvas() {
   canvas.style.height = `${window.innerHeight}px`;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  particles = Array.from({ length: Math.min(110, Math.floor(window.innerWidth / 14)) }, () => ({
+  particles = Array.from({ length: Math.min(42, Math.floor(window.innerWidth / 36)) }, () => ({
     x: Math.random() * window.innerWidth,
     y: Math.random() * window.innerHeight,
     vx: (Math.random() - 0.5) * 0.45,
     vy: (Math.random() - 0.5) * 0.45,
     size: 1 + Math.random() * 2.5
   }));
+}
+
+function drawSignalWave() {
+  const yBase = window.innerHeight * 0.76;
+  const time = performance.now() / 540;
+  const stability = 0.92;
+
+  ctx.strokeStyle = "rgba(128, 216, 255, 0.28)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let x = 0; x <= window.innerWidth; x += 12) {
+    const y = yBase
+      + Math.sin(x / 62 + time) * (32 - stability * 20)
+      + Math.sin(x / 21 - time * 1.8) * (9 - stability * 5);
+    if (x === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
 }
 
 function drawCanvas() {
@@ -161,8 +100,7 @@ function drawCanvas() {
   root.style.setProperty("--parallax-y", `${(mouse.y - window.innerHeight / 2) / 36}px`);
 
   ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-  const fps = Number(fpsCap.value);
-  const speed = 0.55 + fps / 900;
+  const speed = 0.68;
 
   particles.forEach((point, index) => {
     point.x += point.vx * speed;
@@ -189,7 +127,7 @@ function drawCanvas() {
       const distance = Math.hypot(dx, dy);
       if (distance < 115) {
         const alpha = (1 - distance / 115) * 0.16;
-        ctx.strokeStyle = `rgba(255, 178, 62, ${alpha})`;
+        ctx.strokeStyle = `rgba(229, 89, 145, ${alpha})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(point.x, point.y);
@@ -198,31 +136,18 @@ function drawCanvas() {
       }
     }
 
-    ctx.fillStyle = index % 4 === 0 ? "rgba(97, 255, 219, 0.64)" : "rgba(255, 178, 62, 0.62)";
+    ctx.fillStyle = index % 4 === 0 ? "rgba(202, 181, 255, 0.46)" : "rgba(255, 68, 108, 0.5)";
     ctx.beginPath();
     ctx.arc(point.x, point.y, point.size, 0, Math.PI * 2);
     ctx.fill();
   });
 
   drawSignalWave();
-  requestAnimationFrame(drawCanvas);
-}
-
-function animateNumber(from, to, duration, render) {
-  const start = performance.now();
-
-  function frame(now) {
-    const progress = Math.min(1, (now - start) / duration);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    render(from + (to - from) * eased);
-    if (progress < 1) requestAnimationFrame(frame);
-  }
-
-  requestAnimationFrame(frame);
+  if (!document.hidden) requestAnimationFrame(drawCanvas);
 }
 
 function attachTilt() {
-  document.querySelectorAll("[data-tilt], .tweak-card").forEach((card) => {
+  document.querySelectorAll("[data-tilt]").forEach((card) => {
     if (card.dataset.tiltReady) return;
     card.dataset.tiltReady = "true";
 
@@ -242,7 +167,7 @@ function attachTilt() {
 }
 
 function setupRevealCards() {
-  const cards = document.querySelectorAll(".reveal-card, .command-card, .tweak-card, .timeline div, .config-summary div, .code-panel");
+  const cards = document.querySelectorAll(".reveal-card, .command-card, .timeline div");
   if (!("IntersectionObserver" in window)) {
     cards.forEach((card) => card.classList.add("is-visible"));
     return;
@@ -264,104 +189,72 @@ function setupRevealCards() {
   });
 }
 
-function drawSignalWave() {
-  const yBase = window.innerHeight * 0.76;
-  const time = performance.now() / 540;
-  const stability = modes[selectedMode].stability / 100;
+function formatDelta(value, suffix = "%") {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return "Awaiting data";
+  const sign = number > 0 ? "+" : "";
+  return sign + number.toFixed(2) + suffix;
+}
 
-  ctx.strokeStyle = "rgba(128, 216, 255, 0.28)";
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  for (let x = 0; x <= window.innerWidth; x += 12) {
-    const y = yBase
-      + Math.sin(x / 62 + time) * (32 - stability * 20)
-      + Math.sin(x / 21 - time * 1.8) * (9 - stability * 5);
-    if (x === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
+async function loadBenchmarkComparison() {
+  let result;
+  if (desktopBridge && typeof desktopBridge.getBenchmarkComparison === "function") {
+    result = await desktopBridge.getBenchmarkComparison();
+  } else if (canRunActions) {
+    const response = await fetch("/api/benchmark?token=" + encodeURIComponent(controlToken));
+    result = await response.json();
+  } else {
+    benchmarkVerdictDetail.textContent = "Open the desktop app or control center to load benchmark results.";
+    return;
   }
-  ctx.stroke();
+
+  if (!result.available) {
+    benchmarkVerdict.textContent = "No comparison captured";
+    benchmarkVerdictDetail.textContent = result.message;
+    return;
+  }
+
+  const comparison = result.data;
+  const optimized = comparison.Optimized;
+  benchmarkVerdict.textContent = "FPS " + comparison.FPSVerdict + " / Smoothness " + comparison.SmoothnessVerdict;
+  benchmarkVerdict.dataset.state = comparison.FPSVerdict === "Regressed" || comparison.SmoothnessVerdict === "Regressed"
+    ? "regressed"
+    : comparison.FPSVerdict === "Improved" || comparison.SmoothnessVerdict === "Improved"
+      ? "improved"
+      : "neutral";
+  benchmarkVerdictDetail.textContent = "Compared " + comparison.Baseline.Frames + " baseline frames with " + optimized.Frames + " optimized frames.";
+
+  benchmarkAverageFps.textContent = optimized.AverageFPS.toFixed(1);
+  benchmarkOnePercentLow.textContent = optimized.OnePercentLowFPS.toFixed(1);
+  benchmarkP99.textContent = optimized.P99FrameTimeMs.toFixed(2) + " ms";
+  benchmarkDeviation.textContent = optimized.FrameTimeStdDevMs.toFixed(2) + " ms";
+  benchmarkAverageDelta.textContent = formatDelta(comparison.AverageFPSChangePct) + " vs baseline";
+  benchmarkLowDelta.textContent = formatDelta(comparison.OnePercentLowChangePct) + " vs baseline";
+  benchmarkP99Delta.textContent = formatDelta(comparison.P99FrameTimeChangePct) + " vs baseline";
+  benchmarkDeviationDelta.textContent = formatDelta(comparison.FrameTimeDeviationChangePct) + " vs baseline";
+
+  benchmarkOverviewState.textContent = comparison.FPSVerdict + " FPS / " + comparison.SmoothnessVerdict + " smoothness";
+  overviewAverageFps.textContent = optimized.AverageFPS.toFixed(1);
+  overviewOnePercentLow.textContent = optimized.OnePercentLowFPS.toFixed(1);
+  overviewP99FrameTime.textContent = optimized.P99FrameTimeMs.toFixed(2) + " ms";
 }
 
-function renderTweaks() {
-  const activeSet = new Set(modes[selectedMode].enabled);
-
-  tweakGrid.innerHTML = tweaks.map((tweak) => {
-    const enabled = activeSet.has(tweak.title) || tweak.title.includes("Protected") || tweak.title.includes("Blocked") || tweak.title.includes("Guard");
-    const impact = tweak.impact.map((item) => `<span>${item}</span>`).join("");
-
-    return `
-      <article class="tweak-card ${enabled ? "enabled" : ""}" data-title="${tweak.title}" data-tilt>
-        <div class="card-top">
-          <div class="icon">${tweak.icon}</div>
-          <button class="toggle" type="button" aria-label="Toggle ${tweak.title}">
-            <span></span>
-          </button>
-        </div>
-        <h3>${tweak.title}</h3>
-        <p>${tweak.description}</p>
-        <div class="impact">${impact}</div>
-      </article>
-    `;
-  }).join("");
-
-  document.querySelectorAll(".tweak-card .toggle").forEach((button) => {
-    button.addEventListener("click", (event) => {
-      event.currentTarget.closest(".tweak-card").classList.toggle("enabled");
-      updateMeters();
-    });
-  });
-
-  attachTilt();
-  setupRevealCards();
-}
-
-function updateMeters() {
-  const fps = Number(fpsCap.value);
-  const enabledCount = document.querySelectorAll(".tweak-card.enabled").length || modes[selectedMode].enabled.length;
-  const baseStability = modes[selectedMode].stability;
-  const capPenalty = fps > 880 ? Math.round((fps - 880) / 18) : 0;
-  const stabilityBonus = fps >= 820 && fps <= 880 ? 5 : 0;
-  const stability = Math.max(52, Math.min(98, baseStability + enabledCount + stabilityBonus - capPenalty));
-  const frameTime = 1000 / fps;
-  const displayScanEstimate = 1000 / 360 / 2; // Neutral default, can be dynamic later
-  const engineOverhead = 0.22;
-  const stabilityPenalty = (100 - stability) / 90;
-  const latency = Math.max(1.05, frameTime * 0.55 + displayScanEstimate + engineOverhead + stabilityPenalty);
-  const circumference = 326.7;
-
-  animateNumber(displayed.fps, fps, 260, (value) => {
-    fpsValue.textContent = Math.round(value);
-  });
-  animateNumber(displayed.latency, latency, 260, (value) => {
-    latencyValue.textContent = `${value.toFixed(1)} ms`;
-  });
-  animateNumber(displayed.stability, stability, 260, (value) => {
-    stabilityValue.textContent = `${Math.round(value)}%`;
-  });
-  displayed = { fps, latency, stability };
-  riskValue.textContent = modes[selectedMode].risk;
-  dialProgress.style.strokeDashoffset = `${circumference - (circumference * stability) / 100}`;
-}
-
-document.querySelectorAll(".mode").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".mode").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
-    selectedMode = button.dataset.mode;
-    renderTweaks();
-    updateMeters();
-  });
+refreshBenchmark?.addEventListener("click", async () => {
+  refreshBenchmark.disabled = true;
+  try {
+    await loadBenchmarkComparison();
+    showToast("Benchmark results refreshed");
+  } finally {
+    refreshBenchmark.disabled = false;
+  }
 });
 
-fpsCap.addEventListener("input", updateMeters);
-
-copyConfig.addEventListener("click", async () => {
-  const text = configSnippet.textContent.trim();
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast("Copied config settings");
-  } catch {
-    showToast("Select the config text manually");
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    ambientVideo?.pause();
+  } else {
+    ambientVideo?.play().catch(() => {});
+    drawCanvas();
   }
 });
 
@@ -370,7 +263,7 @@ actionButtons.forEach((button) => {
     const action = button.dataset.action;
 
     if (!canRunActions) {
-      showToast("Open Start Control Center.bat first. Direct file mode is view-only.");
+      showToast("Open Start Desktop App.bat or Start Control Center.bat first. Direct file mode is view-only.");
       return;
     }
 
@@ -379,9 +272,16 @@ actionButtons.forEach((button) => {
     button.textContent = "Launching...";
 
     try {
-      const response = await fetch(`/api/run/${action}?token=${encodeURIComponent(controlToken)}`);
-      const message = await response.text();
-      if (!response.ok) throw new Error(message);
+      let message;
+      if (desktopBridge) {
+        const result = await desktopBridge.runAction(action);
+        if (!result.ok) throw new Error(result.message);
+        message = result.message;
+      } else {
+        const response = await fetch(`/api/run/${action}?token=${encodeURIComponent(controlToken)}`);
+        message = await response.text();
+        if (!response.ok) throw new Error(message);
+      }
       button.textContent = "Launched";
       showToast(message);
       window.setTimeout(() => {
@@ -403,9 +303,7 @@ window.addEventListener("pointermove", (event) => {
 });
 
 resizeCanvas();
-renderTweaks();
-updateMeters();
 attachTilt();
 setupRevealCards();
+loadBenchmarkComparison();
 drawCanvas();
-

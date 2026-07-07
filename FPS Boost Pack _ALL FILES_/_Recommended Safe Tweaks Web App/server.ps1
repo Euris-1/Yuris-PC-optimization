@@ -1,8 +1,18 @@
+param(
+    [switch]$NoBrowser,
+    [string]$SafeDirOverride,
+    [int]$Port = 57860
+)
+
 $ErrorActionPreference = "Stop"
 
 $appDir = $PSScriptRoot
-$safeDir = Resolve-Path (Join-Path $appDir "..\_Recommended Safe Tweaks")
-$port = 57860
+$safeDir = if ($SafeDirOverride) {
+    Resolve-Path -LiteralPath $SafeDirOverride
+} else {
+    Resolve-Path (Join-Path $appDir "..\_Recommended Safe Tweaks")
+}
+$port = $Port
 $token = [guid]::NewGuid().ToString("N")
 $prefix = "http://127.0.0.1:$port/"
 
@@ -44,8 +54,20 @@ $actions = @{
         Admin = $true
     }
     "restore-session" = @{
-        File = Join-Path $safeDir "5 Restore Aggressive Gaming Session.bat"
+        File = Join-Path $safeDir "20 Emergency Smoothness Recovery.bat"
         Admin = $true
+    }
+    "benchmark-baseline" = @{
+        File = Join-Path $safeDir "17 Capture Baseline Benchmark.bat"
+        Admin = $true
+    }
+    "benchmark-optimized" = @{
+        File = Join-Path $safeDir "18 Capture Optimized Benchmark.bat"
+        Admin = $true
+    }
+    "benchmark-compare" = @{
+        File = Join-Path $safeDir "19 Compare Fortnite Benchmarks.bat"
+        Admin = $false
     }
     "revert-safe" = @{
         File = Join-Path $safeDir "3 Revert Safe Windows Gaming Tweaks.bat"
@@ -111,7 +133,9 @@ Write-Host "This server only listens on 127.0.0.1 and only runs whitelisted twea
 Write-Host ("Loaded actions: " + (($actions.Keys | Sort-Object) -join ", "))
 Write-Host "Close this window to stop the control center."
 Write-Host ""
-Start-Process $url
+if (-not $NoBrowser) {
+    Start-Process $url
+}
 
 while ($listener.IsListening) {
     try {
@@ -122,6 +146,30 @@ while ($listener.IsListening) {
             $path = "index.html"
         }
 
+        if ($path -eq "api/benchmark") {
+            if (!(Is-TokenValid $context)) {
+                Send-Text $context 403 "Invalid token"
+                continue
+            }
+
+            $comparisonPath = Join-Path $safeDir "Reports\Benchmarks\comparison-latest.json"
+            if (!(Test-Path -LiteralPath $comparisonPath)) {
+                $payload = [pscustomobject]@{
+                    available = $false
+                    message = "Capture baseline and optimized runs, then compare them."
+                } | ConvertTo-Json -Compress
+                Send-Text $context 404 $payload "application/json"
+                continue
+            }
+
+            $comparison = Get-Content -Raw -LiteralPath $comparisonPath | ConvertFrom-Json
+            $payload = [pscustomobject]@{
+                available = $true
+                data = $comparison
+            } | ConvertTo-Json -Depth 6 -Compress
+            Send-Text $context 200 $payload "application/json"
+            continue
+        }
         if ($path -like "api/run/*") {
             if (!(Is-TokenValid $context)) {
                 Send-Text $context 403 "Invalid token"
@@ -164,5 +212,4 @@ while ($listener.IsListening) {
         }
     }
 }
-
 
